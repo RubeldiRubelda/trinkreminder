@@ -17,7 +17,6 @@
     --muted:     #7a9cc4;
     --accent:    #22d3a5;
     --accent-bg: rgba(34,211,165,0.10);
-    --accent-dk: #0a8c6a;
     --warn:      #f59e0b;
     --warn-bg:   rgba(245,158,11,0.10);
     --danger:    #f87171;
@@ -28,490 +27,171 @@
     --radius-sm: 8px;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   }
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { scroll-behavior: smooth; }
-
   body {
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center;
   }
-
-  /* ── Header ── */
   header {
-    width: 100%;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 1.1rem 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
+    width: 100%; background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 1.1rem 1.5rem; display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 10;
   }
-
   .logo {
-    width: 36px; height: 36px;
-    background: var(--accent-bg);
-    border: 1px solid var(--accent);
-    border-radius: 10px;
+    width: 36px; height: 36px; background: var(--accent-bg);
+    border: 1px solid var(--accent); border-radius: 10px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
+    font-size: 18px; flex-shrink: 0;
   }
-
-  header h1 {
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--text);
-    flex: 1;
-  }
-
-  header p {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 1px;
-  }
-
-  /* ── Status pill in header ── */
+  header h1 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--text); flex: 1; }
+  header p { font-size: 12px; color: var(--muted); margin-top: 1px; }
   #header-status {
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    transition: all .3s;
-    white-space: nowrap;
+    padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; gap: 5px; transition: all .3s; white-space: nowrap;
   }
-
-  #header-status.inactive {
-    background: var(--surface2);
-    color: var(--muted);
-    border: 1px solid var(--border);
-  }
-
-  #header-status.active {
-    background: var(--accent-bg);
-    color: var(--accent);
-    border: 1px solid rgba(34,211,165,0.3);
-  }
-
-  #header-status.paused {
-    background: var(--warn-bg);
-    color: var(--warn);
-    border: 1px solid rgba(245,158,11,0.3);
-  }
-
+  #header-status.inactive { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+  #header-status.active   { background: var(--accent-bg); color: var(--accent); border: 1px solid rgba(34,211,165,.3); }
+  #header-status.paused   { background: var(--warn-bg); color: var(--warn); border: 1px solid rgba(245,158,11,.3); }
   .pulse {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: currentColor;
+    width: 7px; height: 7px; border-radius: 50%; background: currentColor;
     animation: pulse 1.8s ease-in-out infinite;
   }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  /* ── Main ── */
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
   main {
-    width: 100%;
-    max-width: 520px;
+    width: 100%; max-width: 520px;
     padding: 1.5rem 1rem 4rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+    display: flex; flex-direction: column; gap: 1rem;
   }
-
-  /* ── Banner notifications ── */
   .banner {
-    border-radius: var(--radius-sm);
-    padding: 12px 14px;
-    font-size: 13px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    line-height: 1.4;
+    border-radius: var(--radius-sm); padding: 12px 14px; font-size: 13px;
+    display: flex; align-items: flex-start; gap: 9px; line-height: 1.5;
   }
-
-  .banner.warn  { background: var(--warn-bg);   color: var(--warn);   border: 1px solid rgba(245,158,11,0.25); }
-  .banner.info  { background: var(--accent-bg); color: var(--accent); border: 1px solid rgba(34,211,165,0.2); }
-  .banner.error { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(248,113,113,0.25); }
-
-  /* ── Cards ── */
+  .banner.warn  { background: var(--warn-bg);   color: var(--warn);   border: 1px solid rgba(245,158,11,.25); }
+  .banner.info  { background: var(--accent-bg); color: var(--accent); border: 1px solid rgba(34,211,165,.2); }
+  .banner.error { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(248,113,113,.25); }
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.2rem 1.25rem;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.2rem 1.25rem;
   }
-
-  .card-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 1.1rem;
-  }
-
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 1.1rem; }
   .card-icon {
-    width: 28px; height: 28px;
-    border-radius: 7px;
-    background: var(--surface2);
+    width: 28px; height: 28px; border-radius: 7px; background: var(--surface2);
     display: flex; align-items: center; justify-content: center;
-    font-size: 14px;
-    flex-shrink: 0;
+    font-size: 14px; flex-shrink: 0;
   }
-
-  .card-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text);
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-  }
-
-  /* ── Rows ── */
-  .field {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-
+  .card-title { font-size: 13px; font-weight: 600; color: var(--text); letter-spacing: .02em; text-transform: uppercase; }
+  .field { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
   .field:last-child { margin-bottom: 0; }
-
-  .field label {
-    font-size: 13px;
-    color: var(--muted);
-    min-width: 120px;
-    flex-shrink: 0;
-  }
-
-  /* ── Inputs ── */
+  .field label { font-size: 13px; color: var(--muted); min-width: 120px; flex-shrink: 0; }
   input[type="range"] {
-    -webkit-appearance: none;
-    flex: 1;
-    height: 4px;
-    background: var(--surface2);
-    border-radius: 4px;
-    outline: none;
-    cursor: pointer;
+    -webkit-appearance: none; flex: 1; height: 4px;
+    background: var(--surface2); border-radius: 4px; outline: none; cursor: pointer;
   }
-
   input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 18px; height: 18px;
-    border-radius: 50%;
-    background: var(--accent);
-    cursor: pointer;
-    border: 2px solid var(--bg);
+    -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--accent); cursor: pointer; border: 2px solid var(--bg);
     box-shadow: 0 0 0 1px var(--accent);
   }
-
   input[type="range"]::-moz-range-thumb {
-    width: 18px; height: 18px;
-    border-radius: 50%;
-    background: var(--accent);
-    cursor: pointer;
-    border: 2px solid var(--bg);
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--accent); cursor: pointer; border: 2px solid var(--bg);
   }
-
-  input[type="time"],
-  input[type="text"] {
-    flex: 1;
-    background: var(--surface2);
-    border: 1px solid var(--border2);
-    border-radius: var(--radius-sm);
-    color: var(--text);
-    font-size: 14px;
-    padding: 8px 10px;
-    outline: none;
-    transition: border-color .15s;
-    color-scheme: dark;
+  input[type="time"], input[type="text"] {
+    flex: 1; background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: var(--radius-sm); color: var(--text); font-size: 14px;
+    padding: 8px 10px; outline: none; transition: border-color .15s; color-scheme: dark;
   }
-
-  input[type="time"]:focus,
-  input[type="text"]:focus {
-    border-color: var(--accent);
-  }
-
-  .val-badge {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--accent);
-    min-width: 62px;
-    text-align: right;
-  }
-
-  /* ── Day grid ── */
-  .day-hint {
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-
-  .day-grid {
-    display: flex;
-    gap: 7px;
-    flex-wrap: wrap;
-    margin-bottom: 10px;
-  }
-
+  input[type="time"]:focus, input[type="text"]:focus { border-color: var(--accent); }
+  .val-badge { font-size: 13px; font-weight: 600; color: var(--accent); min-width: 62px; text-align: right; }
+  .day-hint { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .day-grid { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
   .day-btn {
-    width: 42px; height: 42px;
-    border-radius: 50%;
-    border: 1px solid var(--border2);
-    background: var(--surface2);
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    flex-direction: column;
-    transition: all .15s;
-    line-height: 1.1;
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--border2); background: var(--surface2); color: var(--muted);
+    font-size: 11px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+    transition: all .15s; line-height: 1.1;
   }
-
   .day-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-  .day-btn.active {
-    background: var(--accent-bg);
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .day-btn.paused {
-    background: var(--pause-bg);
-    border-color: var(--pause);
-    color: var(--pause);
-    font-size: 10px;
-  }
-
-  .legend {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-  }
-
-  .dot.a  { background: var(--accent); }
-  .dot.p  { background: var(--pause); }
-  .dot.o  { background: var(--border2); }
-
-  /* ── Progress ring ── */
-  .progress-section {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-  }
-
+  .day-btn.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+  .day-btn.paused { background: var(--pause-bg); border-color: var(--pause); color: var(--pause); font-size: 10px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot.a { background: var(--accent); } .dot.p { background: var(--pause); } .dot.o { background: var(--border2); }
+  .progress-section { display: flex; align-items: center; gap: 1.25rem; }
   .ring-wrap { flex-shrink: 0; position: relative; }
-
   .ring-wrap svg { display: block; }
-
-  .ring-center {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%,-50%);
-    text-align: center;
-  }
-
-  .ring-num {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1;
-  }
-
-  .ring-label {
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-
+  .ring-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); text-align: center; }
+  .ring-num { font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1; }
+  .ring-label { font-size: 10px; color: var(--muted); margin-top: 2px; }
   .intake-info { flex: 1; }
-
-  .intake-info h3 {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
-
-  .intake-info p {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-
-  .intake-actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 12px;
-  }
-
+  .intake-info h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .intake-info p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .intake-actions { display: flex; gap: 8px; margin-top: 12px; }
   .sip-btn {
-    flex: 1;
-    padding: 8px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border2);
-    background: var(--surface2);
-    color: var(--text);
-    font-size: 13px;
-    cursor: pointer;
-    transition: all .15s;
+    flex: 1; padding: 8px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border2); background: var(--surface2); color: var(--text);
+    font-size: 13px; cursor: pointer; transition: all .15s;
   }
-
-  .sip-btn:hover {
-    background: var(--accent-bg);
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
+  .sip-btn:hover { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
   .reset-btn {
-    padding: 8px 12px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--muted);
-    font-size: 12px;
-    cursor: pointer;
-    transition: all .15s;
+    padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; transition: all .15s;
   }
-
   .reset-btn:hover { color: var(--danger); border-color: var(--danger); }
-
-  /* ── Next reminder countdown ── */
   .countdown-wrap {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 14px;
-    background: var(--surface2);
-    border-radius: var(--radius-sm);
-    margin-top: 12px;
+    display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+    background: var(--surface2); border-radius: var(--radius-sm); margin-top: 12px;
   }
-
   .countdown-icon { font-size: 18px; }
-
   .countdown-info { flex: 1; }
-
-  .countdown-info small {
-    font-size: 11px;
-    color: var(--muted);
-    display: block;
-  }
-
-  #countdown-time {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--text);
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* ── Buttons ── */
-  .btn-row {
-    display: flex;
-    gap: 8px;
-    margin-top: 1rem;
-  }
-
+  .countdown-info small { font-size: 11px; color: var(--muted); display: block; }
+  #countdown-time { font-size: 16px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+  .btn-row { display: flex; gap: 8px; margin-top: 1rem; }
   .btn-primary {
-    flex: 1;
-    padding: 12px 16px;
-    border-radius: var(--radius-sm);
-    border: none;
-    background: var(--accent);
-    color: #0a1628;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    gap: 7px;
+    flex: 1; padding: 12px 16px; border-radius: var(--radius-sm); border: none;
+    background: var(--accent); color: #0a1628; font-size: 14px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
     transition: background .15s, transform .1s;
   }
-
   .btn-primary:hover { background: #1fc99b; }
-  .btn-primary:active { transform: scale(0.98); }
-  .btn-primary:disabled {
-    background: var(--surface2);
-    color: var(--muted);
-    cursor: default;
-  }
-
+  .btn-primary:active { transform: scale(.98); }
+  .btn-primary:disabled { background: var(--surface2); color: var(--muted); cursor: default; }
   .btn-secondary {
-    padding: 12px 16px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border2);
-    background: var(--surface2);
-    color: var(--text);
-    font-size: 14px;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    gap: 7px;
-    transition: all .15s;
+    padding: 12px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border2);
+    background: var(--surface2); color: var(--text); font-size: 14px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 7px; transition: all .15s;
   }
-
   .btn-secondary:hover { border-color: var(--danger); color: var(--danger); }
-  .btn-secondary:active { transform: scale(0.98); }
-
-  /* ── Toast ── */
+  .btn-secondary:active { transform: scale(.98); }
+  .btn-test {
+    padding: 10px 16px; border-radius: var(--radius-sm);
+    border: 1px solid rgba(34,211,165,.3); background: var(--accent-bg);
+    color: var(--accent); font-size: 13px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px; transition: all .15s;
+  }
+  .btn-test:hover { background: rgba(34,211,165,.18); }
   #toast {
-    position: fixed;
-    bottom: 1.5rem;
-    left: 50%;
+    position: fixed; bottom: 1.5rem; left: 50%;
     transform: translateX(-50%) translateY(80px);
-    background: var(--surface2);
-    border: 1px solid var(--border2);
-    border-radius: 24px;
-    padding: 10px 20px;
-    font-size: 13px;
-    color: var(--text);
+    background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: 24px; padding: 10px 20px; font-size: 13px; color: var(--text);
     display: flex; align-items: center; gap: 7px;
     transition: transform .3s cubic-bezier(.34,1.56,.64,1);
-    z-index: 100;
-    white-space: nowrap;
-    pointer-events: none;
+    z-index: 100; white-space: nowrap; pointer-events: none;
   }
-
   #toast.show { transform: translateX(-50%) translateY(0); }
-
-  /* ── Responsive ── */
   @media (max-width: 480px) {
     .field label { min-width: 100px; }
     .day-btn { width: 38px; height: 38px; font-size: 10px; }
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    .pulse { animation: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
 </style>
 </head>
 <body>
 
-<!-- ── Header ── -->
 <header>
   <div class="logo">💧</div>
   <div>
@@ -526,28 +206,28 @@
 
 <main>
 
-  <!-- ── Permission warning ── -->
   <div id="perm-warning" class="banner error" style="display:none">
-    🔔 Benachrichtigungen sind blockiert. Erlaube sie in den Browser-Einstellungen und lade die Seite neu.
+    🔔 <span>Benachrichtigungen sind blockiert. Öffne die Browser-Einstellungen → Datenschutz → Benachrichtigungen und erlaube diese Seite.</span>
   </div>
 
-  <!-- ── Pausentag banner ── -->
+  <div id="sw-warning" class="banner warn" style="display:none">
+    ⚠️ <span>Dein Browser unterstützt keine Service Worker. Notifications funktionieren nur solange dieser Tab offen und aktiv ist.</span>
+  </div>
+
   <div id="pause-banner" class="banner warn" style="display:none">
     ☕ Heute ist ein Pausentag – keine Erinnerungen bis morgen.
   </div>
 
-  <!-- ── Outside hours banner ── -->
   <div id="time-banner" class="banner warn" style="display:none">
-    🌙 Ausserhalb der Aktivzeit – nächste Erinnerung geplant.
+    🌙 Ausserhalb der Aktivzeit – nächste Erinnerung ist trotzdem geplant.
   </div>
 
-  <!-- ── Water intake tracker ── -->
+  <!-- Water intake -->
   <div class="card">
     <div class="card-header">
       <div class="card-icon">📊</div>
       <span class="card-title">Heutige Aufnahme</span>
     </div>
-
     <div class="progress-section">
       <div class="ring-wrap">
         <svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true">
@@ -563,18 +243,16 @@
           <div class="ring-label">/ <span id="intake-goal">8</span></div>
         </div>
       </div>
-
       <div class="intake-info">
         <h3 id="intake-heading">Los geht's! 💪</h3>
-        <p id="intake-sub">Heute noch kein Wasser getrunken. Starte jetzt.</p>
+        <p id="intake-sub">Heute noch kein Wasser getrunken.</p>
         <div class="intake-actions">
           <button class="sip-btn" onclick="logIntake(1)">+ 1 Glas</button>
           <button class="sip-btn" onclick="logIntake(2)">+ 2 Gläser</button>
-          <button class="reset-btn" onclick="resetIntake()" title="Zähler zurücksetzen">↺</button>
+          <button class="reset-btn" onclick="resetIntake()" title="Zurücksetzen">↺</button>
         </div>
       </div>
     </div>
-
     <div id="countdown-wrap" class="countdown-wrap" style="display:none">
       <span class="countdown-icon">⏱</span>
       <div class="countdown-info">
@@ -584,29 +262,25 @@
     </div>
   </div>
 
-  <!-- ── Interval & times ── -->
+  <!-- Interval -->
   <div class="card">
     <div class="card-header">
       <div class="card-icon">⏰</div>
       <span class="card-title">Intervall & Zeiten</span>
     </div>
-
     <div class="field">
       <label>Alle</label>
       <input type="range" id="interval" min="15" max="120" step="15" value="30">
       <span class="val-badge" id="interval-val">30 Min</span>
     </div>
-
     <div class="field">
       <label>Startzeit</label>
       <input type="time" id="start-time" value="07:00">
     </div>
-
     <div class="field">
       <label>Endzeit</label>
       <input type="time" id="end-time" value="22:00">
     </div>
-
     <div class="field">
       <label>Tagesziel</label>
       <input type="range" id="goal" min="4" max="16" step="1" value="8">
@@ -614,13 +288,12 @@
     </div>
   </div>
 
-  <!-- ── Active days ── -->
+  <!-- Days -->
   <div class="card">
     <div class="card-header">
       <div class="card-icon">📅</div>
       <span class="card-title">Wochentage</span>
     </div>
-
     <p class="day-hint">1× tippen = aktiv &nbsp;·&nbsp; 2× = Pausentag &nbsp;·&nbsp; 3× = inaktiv</p>
     <div class="day-grid" id="day-grid"></div>
     <div class="legend">
@@ -630,18 +303,16 @@
     </div>
   </div>
 
-  <!-- ── Message ── -->
+  <!-- Message -->
   <div class="card">
     <div class="card-header">
       <div class="card-icon">💬</div>
       <span class="card-title">Benachrichtigung</span>
     </div>
-
     <div class="field">
       <label>Text</label>
       <input type="text" id="msg-text" value="Zeit zu trinken! Mindestens ein Glas Wasser.">
     </div>
-
     <div class="field">
       <label>Menge</label>
       <input type="range" id="amount" min="1" max="4" step="1" value="1">
@@ -649,29 +320,28 @@
     </div>
   </div>
 
-  <!-- ── Start / Stop ── -->
+  <!-- Controls -->
   <div class="btn-row">
-    <button class="btn-primary" id="start-btn" onclick="startReminder()">
-      🔔 Reminder starten
-    </button>
-    <button class="btn-secondary" id="stop-btn" onclick="stopReminder()" style="display:none">
-      🔕 Stoppen
-    </button>
+    <button class="btn-primary" id="start-btn" onclick="startReminder()">🔔 Reminder starten</button>
+    <button class="btn-secondary" id="stop-btn" onclick="stopReminder()" style="display:none">🔕 Stoppen</button>
   </div>
+  <button class="btn-test" id="test-btn" onclick="testNotification()" style="display:none">
+    🧪 Test-Notification jetzt senden
+  </button>
 
 </main>
 
 <div id="toast">✅ <span id="toast-msg"></span></div>
 
 <script>
-// ── State ──────────────────────────────────────────────────────
-const STORAGE_KEY = 'trinkreminder_v2';
+// ── Config ─────────────────────────────────────────────────────
+const STORAGE_KEY = 'trinkreminder_v3';
 const DAYS_DE     = ['Mo','Di','Mi','Do','Fr','Sa','So'];
-const ICONS       = ['☕','☕','☕','☕','☕','☕','☕'];
 
+// ── State ──────────────────────────────────────────────────────
 let state = {
   running:   false,
-  dayStates: [1,1,1,1,1,0,0], // 0=off,1=active,2=pause
+  dayStates: [1,1,1,1,1,0,0],
   interval:  30,
   startTime: '07:00',
   endTime:   '22:00',
@@ -683,13 +353,13 @@ let state = {
   nextFire:  null,
 };
 
-let countdownTimer = null;
-let fireTimeout    = null;
-let tickInterval   = null;
+let swReg         = null;
+let tickInterval  = null;
+let fallbackTimer = null;  // nur wenn kein SW verfügbar
 
 // ── Persistence ────────────────────────────────────────────────
 function save() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
 }
 
 function load() {
@@ -697,79 +367,97 @@ function load() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) Object.assign(state, JSON.parse(raw));
   } catch(e) {}
-  // auto-reset intake daily
   if (state.lastReset !== new Date().toDateString()) {
     state.intake    = 0;
     state.lastReset = new Date().toDateString();
   }
-  if (state.nextFire && new Date(state.nextFire) < new Date()) state.nextFire = null;
+}
+
+// ── Service Worker ─────────────────────────────────────────────
+async function initSW() {
+  if (!('serviceWorker' in navigator)) {
+    document.getElementById('sw-warning').style.display = 'flex';
+    return;
+  }
+  try {
+    swReg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+    await navigator.serviceWorker.ready;
+
+    // Nachrichten vom SW empfangen (Notification-Klick)
+    navigator.serviceWorker.addEventListener('message', e => {
+      const { type, snoozeMs } = e.data || {};
+      if (type === 'DONE') {
+        logIntake(state.amount);
+        scheduleNext();
+      } else if (type === 'SNOOZED') {
+        scheduleNextIn(snoozeMs || 10 * 60 * 1000);
+      }
+    });
+  } catch(err) {
+    console.warn('SW registration failed:', err);
+    document.getElementById('sw-warning').style.display = 'flex';
+  }
+}
+
+// SW eine Nachricht schicken
+function swPost(msg) {
+  if (!swReg) return false;
+  const worker = swReg.active || swReg.installing || swReg.waiting;
+  if (worker) { worker.postMessage(msg); return true; }
+  return false;
 }
 
 // ── Day grid ───────────────────────────────────────────────────
-const grid = document.getElementById('day-grid');
-
 function renderDays() {
+  const grid = document.getElementById('day-grid');
   grid.innerHTML = '';
   DAYS_DE.forEach((d, i) => {
     const btn = document.createElement('button');
     const s   = state.dayStates[i];
-    btn.className = 'day-btn' + (s === 1 ? ' active' : s === 2 ? ' paused' : '');
-    btn.setAttribute('aria-label', d + (s===1?' (aktiv)':s===2?' (Pause)':' (inaktiv)'));
-    btn.innerHTML = s === 2
-      ? `<span style="font-size:14px">☕</span><span>${d}</span>`
-      : d;
-    btn.onclick = () => {
+    btn.className = 'day-btn' + (s===1?' active':s===2?' paused':'');
+    btn.innerHTML = s===2 ? `<span style="font-size:14px">☕</span><span>${d}</span>` : d;
+    btn.onclick   = () => {
       state.dayStates[i] = (state.dayStates[i] + 1) % 3;
-      renderDays();
-      save();
-      updateStatus();
+      renderDays(); save(); updateStatus();
     };
     grid.appendChild(btn);
   });
 }
 
-// ── Sliders & inputs ───────────────────────────────────────────
+// ── Controls ───────────────────────────────────────────────────
 function bindControls() {
   const $ = id => document.getElementById(id);
-
-  $('interval').value    = state.interval;
+  $('interval').value = state.interval;
   $('interval-val').textContent = state.interval + ' Min';
-  $('interval').oninput  = e => {
+  $('interval').oninput = e => {
     state.interval = +e.target.value;
     $('interval-val').textContent = state.interval + ' Min';
     save();
   };
-
-  $('start-time').value  = state.startTime;
+  $('start-time').value    = state.startTime;
   $('start-time').onchange = e => { state.startTime = e.target.value; save(); updateStatus(); };
-
-  $('end-time').value    = state.endTime;
-  $('end-time').onchange = e => { state.endTime = e.target.value; save(); updateStatus(); };
-
-  $('goal').value        = state.goal;
+  $('end-time').value      = state.endTime;
+  $('end-time').onchange   = e => { state.endTime = e.target.value; save(); updateStatus(); };
+  $('goal').value          = state.goal;
   $('goal-val').textContent = state.goal + ' Gläser';
-  $('goal').oninput      = e => {
+  $('goal').oninput = e => {
     state.goal = +e.target.value;
     $('goal-val').textContent = state.goal + ' Gläser';
-    save();
-    updateRing();
+    save(); updateRing();
   };
-
   $('msg-text').value    = state.msgText;
   $('msg-text').onchange = e => { state.msgText = e.target.value; save(); };
-
   $('amount').value      = state.amount;
   updateAmountLabel();
-  $('amount').oninput    = e => {
+  $('amount').oninput = e => {
     state.amount = +e.target.value;
-    updateAmountLabel();
-    save();
+    updateAmountLabel(); save();
   };
 }
 
 function updateAmountLabel() {
   const v = state.amount;
-  document.getElementById('amount-val').textContent = v + (v === 1 ? ' Glas' : ' Gläser');
+  document.getElementById('amount-val').textContent = v + (v===1 ? ' Glas' : ' Gläser');
 }
 
 // ── Ring ───────────────────────────────────────────────────────
@@ -779,138 +467,154 @@ function updateRing() {
   document.getElementById('progress-ring').style.strokeDashoffset = circ - pct * circ;
   document.getElementById('intake-count').textContent = state.intake;
   document.getElementById('intake-goal').textContent  = state.goal;
-
   const h = document.getElementById('intake-heading');
   const s = document.getElementById('intake-sub');
   if (pct >= 1) {
     h.textContent = 'Tagesziel erreicht! 🎉';
-    s.textContent = `Du hast ${state.intake} Gläser getrunken. Gut gemacht!`;
-  } else if (pct >= 0.5) {
+    s.textContent = `Du hast ${state.intake} Gläser getrunken. Super!`;
+  } else if (pct >= .5) {
     h.textContent = 'Auf dem guten Weg 👍';
-    s.textContent = `Noch ${state.goal - state.intake} Glas/Gläser bis zum Tagesziel.`;
+    s.textContent = `Noch ${state.goal - state.intake} Gläser bis zum Ziel.`;
   } else if (state.intake > 0) {
     h.textContent = 'Weiter so! 💪';
-    s.textContent = `${state.intake} von ${state.goal} Gläsern getrunken.`;
+    s.textContent = `${state.intake} von ${state.goal} Gläsern.`;
   } else {
     h.textContent = 'Los geht\'s! 💪';
-    s.textContent = 'Heute noch kein Wasser getrunken. Starte jetzt.';
+    s.textContent = 'Heute noch kein Wasser getrunken.';
   }
 }
 
-// ── Intake logging ──────────────────────────────────────────────
 function logIntake(n) {
-  state.intake += n;
-  save();
-  updateRing();
-  showToast(`+${n} Glas${n > 1 ? 'er' : ''} vermerkt 💧`);
+  state.intake += n; save(); updateRing();
+  showToast(`+${n} Glas${n>1?'er':''} vermerkt 💧`);
 }
 
 function resetIntake() {
   if (!confirm('Tägliche Aufnahme zurücksetzen?')) return;
-  state.intake = 0;
-  save();
-  updateRing();
+  state.intake = 0; save(); updateRing();
   showToast('Zähler zurückgesetzt');
 }
 
-// ── Status helpers ─────────────────────────────────────────────
+// ── Time helpers ───────────────────────────────────────────────
 function getTodayIdx() {
-  const d = new Date().getDay(); // 0=Sun
+  const d = new Date().getDay();
   return d === 0 ? 6 : d - 1;
 }
 
 function isInTimeWindow() {
   const [sh, sm] = state.startTime.split(':').map(Number);
   const [eh, em] = state.endTime.split(':').map(Number);
-  const now      = new Date();
-  const cur      = now.getHours() * 60 + now.getMinutes();
-  return cur >= sh * 60 + sm && cur < eh * 60 + em;
+  const now = new Date();
+  const cur = now.getHours() * 60 + now.getMinutes();
+  return cur >= sh*60+sm && cur < eh*60+em;
 }
 
-function todayState() {
-  return state.dayStates[getTodayIdx()];
-}
+function todayState() { return state.dayStates[getTodayIdx()]; }
 
+// ── Status UI ──────────────────────────────────────────────────
 function updateStatus() {
-  const hs    = document.getElementById('header-status');
-  const hst   = document.getElementById('header-status-text');
-  const pb    = document.getElementById('pause-banner');
-  const tb    = document.getElementById('time-banner');
-  const cw    = document.getElementById('countdown-wrap');
-
+  const hs  = document.getElementById('header-status');
+  const hst = document.getElementById('header-status-text');
+  const pb  = document.getElementById('pause-banner');
+  const tb  = document.getElementById('time-banner');
+  const cw  = document.getElementById('countdown-wrap');
   pb.style.display = 'none';
   tb.style.display = 'none';
-
   if (!state.running) {
-    hs.className  = 'inactive';
-    hst.textContent = 'Inaktiv';
-    cw.style.display = 'none';
-    return;
+    hs.className = 'inactive'; hst.textContent = 'Inaktiv';
+    cw.style.display = 'none'; return;
   }
-
   const ts = todayState();
   if (ts === 2) {
-    hs.className  = 'paused';
-    hst.textContent = 'Pausentag';
-    pb.style.display = 'flex';
-    cw.style.display = 'none';
-    return;
+    hs.className = 'paused'; hst.textContent = 'Pausentag';
+    pb.style.display = 'flex'; cw.style.display = 'none'; return;
   }
-  if (ts === 0 || !isInTimeWindow()) {
-    hs.className  = 'paused';
-    hst.textContent = ts === 0 ? 'Heute inaktiv' : 'Ausserhalb Aktivzeit';
-    if (!isInTimeWindow() && ts !== 0) tb.style.display = 'flex';
-    cw.style.display = 'none';
-    return;
+  if (ts === 0) {
+    hs.className = 'paused'; hst.textContent = 'Heute inaktiv';
+    cw.style.display = 'none'; return;
   }
-  hs.className  = 'active';
-  hst.textContent = 'Aktiv';
+  if (!isInTimeWindow()) {
+    hs.className = 'paused'; hst.textContent = 'Ausserhalb Aktivzeit';
+    tb.style.display = 'flex'; cw.style.display = 'none'; return;
+  }
+  hs.className = 'active'; hst.textContent = 'Aktiv';
   cw.style.display = 'flex';
 }
 
-// ── Countdown display ──────────────────────────────────────────
+// ── Countdown ──────────────────────────────────────────────────
 function updateCountdown() {
   const el = document.getElementById('countdown-time');
   if (!state.nextFire || !state.running) { el.textContent = '–'; return; }
   const diff = Math.max(0, Math.floor((new Date(state.nextFire) - Date.now()) / 1000));
-  const m    = String(Math.floor(diff / 60)).padStart(2, '0');
-  const s    = String(diff % 60).padStart(2, '0');
+  const m = String(Math.floor(diff / 60)).padStart(2, '0');
+  const s = String(diff % 60).padStart(2, '0');
   el.textContent = `${m}:${s}`;
 }
 
-// ── Notification ───────────────────────────────────────────────
-function fireNotification() {
-  const ts = todayState();
-  if (!state.running || ts !== 1 || !isInTimeWindow()) {
-    scheduleNext();
-    return;
-  }
+// ── Notification logic ─────────────────────────────────────────
+function buildNotifPayload() {
   const a = state.amount;
-  const body = `${state.msgText}${a > 1 ? ` (${a} Gläser)` : ''}`;
-  try {
-    const n = new Notification('💧 Trinkreminder', { body, icon: '' });
-    n.onclick = () => { logIntake(a); n.close(); };
-  } catch(e) {}
+  const body = state.msgText + (a > 1 ? ` (${a} Gläser)` : '');
+  return { body, delayMs: state.interval * 60 * 1000 };
+}
 
-  logIntake(a);
-  scheduleNext();
+// Nächste Notification in `delay` Millisekunden planen
+function scheduleNextIn(delayMs) {
+  if (!state.running) return;
+  if (fallbackTimer) clearTimeout(fallbackTimer);
+
+  state.nextFire = new Date(Date.now() + delayMs).toISOString();
+  save();
+
+  const payload = { ...buildNotifPayload(), delayMs };
+
+  if (swPost({ type: 'SCHEDULE', payload })) {
+    // SW übernimmt – kein fallback Timer nötig
+  } else {
+    // Fallback: direkter setTimeout (Tab muss offen bleiben)
+    fallbackTimer = setTimeout(() => fireNotificationDirect(), delayMs);
+  }
+  updateCountdown(); updateStatus();
 }
 
 function scheduleNext() {
-  if (fireTimeout) clearTimeout(fireTimeout);
+  scheduleNextIn(state.interval * 60 * 1000);
+}
+
+// Direkte Notification (nur Fallback ohne SW)
+function fireNotificationDirect() {
+  const ts = todayState();
   if (!state.running) return;
+  if (ts === 1 && isInTimeWindow()) {
+    const { body } = buildNotifPayload();
+    try {
+      const n = new Notification('💧 Trinkreminder', { body, tag: 'trinkreminder' });
+      n.onclick = () => { logIntake(state.amount); n.close(); scheduleNext(); };
+    } catch(e) {
+      console.warn('Notification failed:', e);
+    }
+  }
+  scheduleNext();
+}
 
-  const delay     = state.interval * 60 * 1000;
-  state.nextFire  = new Date(Date.now() + delay).toISOString();
-  save();
-
-  fireTimeout = setTimeout(fireNotification, delay);
-  updateCountdown();
-  updateStatus();
+// Test-Notification sofort senden
+function testNotification() {
+  const { body } = buildNotifPayload();
+  if (swPost({ type: 'TEST', payload: { body } })) {
+    showToast('Test-Notification gesendet 🔔');
+  } else {
+    try {
+      new Notification('💧 Trinkreminder (Test)', { body, tag: 'trinkreminder-test' });
+      showToast('Test-Notification gesendet 🔔');
+    } catch(e) {
+      showToast('Notification fehlgeschlagen – Browser blockiert?');
+    }
+  }
 }
 
 // ── Start / Stop ───────────────────────────────────────────────
 async function startReminder() {
+  // Permission check
   if (Notification.permission === 'denied') {
     document.getElementById('perm-warning').style.display = 'flex';
     return;
@@ -924,12 +628,10 @@ async function startReminder() {
   }
   document.getElementById('perm-warning').style.display = 'none';
 
-  state.running = true;
-  save();
-
+  state.running = true; save();
   document.getElementById('start-btn').style.display = 'none';
   document.getElementById('stop-btn').style.display  = 'flex';
-
+  document.getElementById('test-btn').style.display  = 'flex';
   updateStatus();
   scheduleNext();
 
@@ -944,14 +646,14 @@ function stopReminder() {
   state.nextFire = null;
   save();
 
-  if (fireTimeout)    clearTimeout(fireTimeout);
-  if (tickInterval)   clearInterval(tickInterval);
+  swPost({ type: 'CANCEL' });
+  if (fallbackTimer) clearTimeout(fallbackTimer);
+  if (tickInterval)  clearInterval(tickInterval);
 
   document.getElementById('start-btn').style.display = 'flex';
   document.getElementById('stop-btn').style.display  = 'none';
-
-  updateStatus();
-  updateCountdown();
+  document.getElementById('test-btn').style.display  = 'none';
+  updateStatus(); updateCountdown();
   showToast('Reminder gestoppt.');
 }
 
@@ -962,12 +664,13 @@ function showToast(msg) {
   document.getElementById('toast-msg').textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
 // ── Boot ───────────────────────────────────────────────────────
-function init() {
+async function init() {
   load();
+  await initSW();
   bindControls();
   renderDays();
   updateRing();
@@ -976,15 +679,17 @@ function init() {
   if (state.running) {
     document.getElementById('start-btn').style.display = 'none';
     document.getElementById('stop-btn').style.display  = 'flex';
+    document.getElementById('test-btn').style.display  = 'flex';
 
-    // resume countdown from saved nextFire
+    // Verbleibende Zeit bis zum nächsten Fire berechnen
     const remaining = state.nextFire
       ? new Date(state.nextFire) - Date.now()
       : state.interval * 60 * 1000;
 
     if (remaining > 0) {
-      fireTimeout = setTimeout(fireNotification, remaining);
+      scheduleNextIn(remaining);
     } else {
+      // Überfällig – sofort planen
       scheduleNext();
     }
 
